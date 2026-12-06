@@ -7,21 +7,30 @@ ai_review_ci_workflow_template_version := "1"
 ai_review_ci_local_delegation := "global-justfile"
 ai_review_ci_default_branch := "main"
 
+[doc("List available recipes.")]
 [private]
 default:
     @just --list
 
+[doc("Run commit-tier Python QC through the central implementation.")]
 [private]
 test-commit:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
 
+[doc("Validate outgoing Python source syntax through the central implementation.")]
 [private]
 test-push:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
 
+[doc("Run CI acceptance QC through the central implementation.")]
 [private]
 test-ci:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-ci
+
+[doc("Run the scheduled whole-tree audit (semgrep and debt scans) through the central implementation.")]
+[private]
+ambient:
+    @just -f ~/ai-review-ci/justfiles/python.just -d . ambient
 
 [private]
 _test-session-server:
